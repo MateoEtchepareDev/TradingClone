@@ -17,7 +17,7 @@ This is a **frontend MVP** focusing on UI/UX, state management, and real-time da
 ### Market List
 - Display a curated set of assets: Bitcoin (BTC), Ethereum (ETH), XRP, Solana (SOL), and BNB
 - Show real-time prices and 24-hour percentage change
-- Hybrid polling + WebSocket model for efficient data updates
+- Polling via Binance REST API (24h ticker data) + WebSocket for real-time updates
 
 ### Charts
 - Interactive price chart with candle/line visualization
@@ -45,8 +45,9 @@ This is a **frontend MVP** focusing on UI/UX, state management, and real-time da
 | **State Management** | Zustand | Global state for prices, assets, watchlist, portfolio |
 | **Charting** | Lightweight Charts | High-performance, canvas-based time-series visualization |
 | **Data Fetching** | Native `fetch` API | Manual polling control and simplicity |
-| **Market Data (Polling)** | CoinGecko API | Asset list, base prices, 24h changes |
+| **Market Data (Polling)** | Binance REST API | Asset list, prices, 24h ticker data |
 | **Real-time Data (WebSocket)** | Binance WebSocket | Live price stream for selected asset |
+| **Historical Data (Chart)** | Binance REST API (klines) | Candlestick data for 1m, 5m, 15m, 1h, 4h, 1d timeframes |
 | **Persistence** | Browser `localStorage` | Watchlist and portfolio durability |
 | **Styling** | CSS & CSS variables | Dark theme configuration |
 | **Deployment** | Vercel | Zero-config Next.js deployment |

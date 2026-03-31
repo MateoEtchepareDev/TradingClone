@@ -33,15 +33,3 @@ export type ChartTimeframe = (typeof CHART_TIMEFRAMES)[number]
 
 // Binance symbol mapping (convert BTC -> BTCUSDT)
 export const getBinanceSymbol = (asset: SupportedAsset): string => `${asset}USDT`
-
-// CoinGecko ID mapping
-export const getCoinGeckoId = (asset: SupportedAsset): string => {
-  const idMap: Record<SupportedAsset, string> = {
-    BTC: 'bitcoin',
-    ETH: 'ethereum',
-    XRP: 'ripple',
-    SOL: 'solana',
-    BNB: 'binancecoin',
-  }
-  return idMap[asset]
-}

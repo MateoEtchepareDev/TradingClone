@@ -18,27 +18,29 @@ Symbol
 Current price
 24h percentage change
 
-FR1.4 Market data shall be retrieved via polling from an external API
+FR1.4 Market data shall be retrieved via polling from Binance REST API
 
-2. Market Data Updates (Hybrid Model)
+2. Market Data Updates (Binance-Only Model)
 
-FR2.1 The system shall fetch asset prices using periodic HTTP requests (polling)
+FR2.1 The system shall fetch asset prices and 24h data using periodic HTTP requests (polling) from Binance REST API
 
 FR2.2 The polling interval shall be configurable (default: 5–10 seconds) (configurable in code, not by final user)
 
-FR2.3 When an asset is selected, the system shall open a WebSocket connection to a data provider (e.g., Binance)
+FR2.3 The system shall fetch historical candlestick data from Binance REST API (klines endpoint) for the selected timeframe
 
-FR2.4 The WebSocket connection shall:
+FR2.4 When an asset is selected, the system shall open a WebSocket connection to Binance
+
+FR2.5 The WebSocket connection shall:
 
 Stream real-time price updates for the selected asset
 Update the UI without full re-fetch
 
-FR2.5 When the selected asset changes:
+FR2.6 When the selected asset changes:
 
 The previous WebSocket connection shall be closed
 A new connection shall be established
 
-FR2.6 The system shall handle WebSocket failures:
+FR2.7 The system shall handle WebSocket failures:
 
 Show error and apology
 Attempt reconnection

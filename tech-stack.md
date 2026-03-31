@@ -30,18 +30,16 @@
 
 ## Data Sources
 
-### Polling (market data)
-- CoinGecko
+### Binance REST API (Polling)
 - Used for:
-  - asset list
-  - base prices
-  - 24h change
+  - Current prices and 24h ticker data (market list)
+  - Historical candlestick data (klines) for charts
+  - All polling intervals
 
-### Real-time (WebSocket)
-- Binance
+### Binance WebSocket
 - Used for:
-  - selected asset live price
-  - feeding chart updates
+  - Real-time price updates for selected asset
+  - Chart data feed for live candle updates
 
 ## Persistence
 - localStorage (browser API)
